@@ -51,3 +51,17 @@ npm.cmd run dev
 npm.cmd run lint
 npm.cmd run build
 ```
+
+---
+
+## Environment Configuration
+
+Copy `.env.example` to `.env.local` (for local builds) or configure the following variables in your hosting provider (e.g., Vercel Environment Variables):
+
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_APP_ID`
+- `VITE_FIREBASE_API_KEY` (public Firebase Web Client identifier; restrict in Google Cloud Console via HTTP referrers and Firebase-only APIs)
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_FIRESTORE_DATABASE_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
