@@ -1,0 +1,470 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── Global Primitives ──────────────────────────────────────────────────
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() >= 1 && arr[0].size() <= 80));
+    }
+
+    // ── Entity Validation Blueprints (Pillar 2: Anti-Update-Gap) ───────────
+    function isValidUserWorkspace(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'role',
+          'campusOrOrg',
+          'streakWeeks',
+          'completedMissions',
+          'bookmarkedOpportunities',
+          'journeyHorizon',
+          'journeyGoal',
+          'journeyCompletedSteps',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'role',
+          'campusOrOrg',
+          'streakWeeks',
+          'completedMissions',
+          'bookmarkedOpportunities',
+          'journeyHorizon',
+          'journeyGoal',
+          'journeyCompletedSteps',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.role is string
+        && data.role in ['Student Member', 'Campus Lead', 'Professional Member']
+        && data.campusOrOrg is string
+        && data.campusOrOrg.size() >= 1
+        && data.campusOrOrg.size() <= 140
+        && data.streakWeeks is int
+        && data.streakWeeks >= 0
+        && data.streakWeeks <= 52
+        && isBoundedStringList(data.completedMissions, 30)
+        && isBoundedStringList(data.bookmarkedOpportunities, 30)
+        && data.journeyHorizon is string
+        && data.journeyHorizon in ['none', '7-day', '30-day', '90-day']
+        && data.journeyGoal is string
+        && data.journeyGoal.size() <= 240
+        && isBoundedStringList(data.journeyCompletedSteps, 20)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSpeakerAttempt(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'dateLabel',
+          'prompt',
+          'durationSec',
+          'paceScore',
+          'clarityScore',
+          'structureScore',
+          'overallScore',
+          'notes',
+          'wpm',
+          'wordCount',
+          'fillerCount',
+          'pauseCount',
+          'transcriptSource',
+          'transcriptText',
+          'isHeuristic',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'dateLabel',
+          'prompt',
+          'durationSec',
+          'paceScore',
+          'clarityScore',
+          'structureScore',
+          'overallScore',
+          'notes',
+          'wpm',
+          'wordCount',
+          'fillerCount',
+          'pauseCount',
+          'transcriptSource',
+          'transcriptText',
+          'isHeuristic',
+          'createdAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.dateLabel is string
+        && data.dateLabel.size() >= 1
+        && data.dateLabel.size() <= 40
+        && data.prompt is string
+        && data.prompt.size() >= 1
+        && data.prompt.size() <= 260
+        && data.durationSec is int
+        && data.durationSec >= 1
+        && data.durationSec <= 300
+        && data.paceScore is int
+        && data.paceScore >= 0
+        && data.paceScore <= 100
+        && data.clarityScore is int
+        && data.clarityScore >= 0
+        && data.clarityScore <= 100
+        && data.structureScore is int
+        && data.structureScore >= 0
+        && data.structureScore <= 100
+        && data.overallScore is int
+        && data.overallScore >= 0
+        && data.overallScore <= 100
+        && data.notes is string
+        && data.notes.size() <= 600
+        && data.wpm is int
+        && data.wpm >= 0
+        && data.wpm <= 400
+        && data.wordCount is int
+        && data.wordCount >= 0
+        && data.wordCount <= 2000
+        && data.fillerCount is int
+        && data.fillerCount >= 0
+        && data.fillerCount <= 500
+        && data.pauseCount is int
+        && data.pauseCount >= 0
+        && data.pauseCount <= 200
+        && data.transcriptSource is string
+        && data.transcriptSource in ['speech-recognition', 'manual', 'none']
+        && data.transcriptText is string
+        && data.transcriptText.size() <= 3000
+        && data.isHeuristic is bool
+        && data.isHeuristic == true
+        && data.createdAt is timestamp;
+    }
+
+    function isValidApplicationDraft(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'track',
+          'fullName',
+          'email',
+          'organization',
+          'submittedAtLabel',
+          'status',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'track',
+          'fullName',
+          'email',
+          'organization',
+          'submittedAtLabel',
+          'status',
+          'createdAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.track is string
+        && data.track.size() >= 1
+        && data.track.size() <= 120
+        && data.fullName is string
+        && data.fullName.size() >= 1
+        && data.fullName.size() <= 120
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 160
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.organization is string
+        && data.organization.size() >= 1
+        && data.organization.size() <= 160
+        && data.submittedAtLabel is string
+        && data.submittedAtLabel.size() >= 1
+        && data.submittedAtLabel.size() <= 40
+        && data.status is string
+        && data.status == 'Saved in Cloud Workspace'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPollOption(pollId, optionId) {
+      return (pollId == 'poll-1' && optionId in ['opt-ai', 'opt-val', 'opt-pm', 'opt-policy'])
+        || (pollId == 'poll-2' && optionId in ['opt-fear', 'opt-struct', 'opt-time', 'opt-eng']);
+    }
+
+    function isValidPollVote(data, voteId) {
+      return data.keys().hasAll(['pollId', 'optionId', 'voterId', 'createdAt'])
+        && data.keys().hasOnly(['pollId', 'optionId', 'voterId', 'createdAt'])
+        && data.pollId is string
+        && data.pollId in ['poll-1', 'poll-2']
+        && data.optionId is string
+        && isValidPollOption(data.pollId, data.optionId)
+        && data.voterId is string
+        && data.voterId == request.auth.uid
+        && voteId == data.pollId + '__' + request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPoll1Counts(counts, total) {
+      return counts is map
+        && counts.keys().hasAll(['opt-ai', 'opt-val', 'opt-pm', 'opt-policy'])
+        && counts.keys().hasOnly(['opt-ai', 'opt-val', 'opt-pm', 'opt-policy'])
+        && counts['opt-ai'] is int && counts['opt-ai'] >= 0 && counts['opt-ai'] <= 1000000
+        && counts['opt-val'] is int && counts['opt-val'] >= 0 && counts['opt-val'] <= 1000000
+        && counts['opt-pm'] is int && counts['opt-pm'] >= 0 && counts['opt-pm'] <= 1000000
+        && counts['opt-policy'] is int && counts['opt-policy'] >= 0 && counts['opt-policy'] <= 1000000
+        && (counts['opt-ai'] + counts['opt-val'] + counts['opt-pm'] + counts['opt-policy']) == total;
+    }
+
+    function isValidPoll2Counts(counts, total) {
+      return counts is map
+        && counts.keys().hasAll(['opt-fear', 'opt-struct', 'opt-time', 'opt-eng'])
+        && counts.keys().hasOnly(['opt-fear', 'opt-struct', 'opt-time', 'opt-eng'])
+        && counts['opt-fear'] is int && counts['opt-fear'] >= 0 && counts['opt-fear'] <= 1000000
+        && counts['opt-struct'] is int && counts['opt-struct'] >= 0 && counts['opt-struct'] <= 1000000
+        && counts['opt-time'] is int && counts['opt-time'] >= 0 && counts['opt-time'] <= 1000000
+        && counts['opt-eng'] is int && counts['opt-eng'] >= 0 && counts['opt-eng'] <= 1000000
+        && (counts['opt-fear'] + counts['opt-struct'] + counts['opt-time'] + counts['opt-eng']) == total;
+    }
+
+    function isMonotonicPollIncrement(pollId, nextCounts, prevCounts) {
+      return (pollId == 'poll-1'
+          && nextCounts['opt-ai'] >= prevCounts['opt-ai']
+          && nextCounts['opt-val'] >= prevCounts['opt-val']
+          && nextCounts['opt-pm'] >= prevCounts['opt-pm']
+          && nextCounts['opt-policy'] >= prevCounts['opt-policy'])
+        || (pollId == 'poll-2'
+          && nextCounts['opt-fear'] >= prevCounts['opt-fear']
+          && nextCounts['opt-struct'] >= prevCounts['opt-struct']
+          && nextCounts['opt-time'] >= prevCounts['opt-time']
+          && nextCounts['opt-eng'] >= prevCounts['opt-eng']);
+    }
+
+    function isValidPollStats(data, pollId) {
+      return data.keys().hasAll(['pollId', 'totalVotes', 'counts', 'updatedAt'])
+        && data.keys().hasOnly(['pollId', 'totalVotes', 'counts', 'updatedAt'])
+        && data.pollId is string
+        && data.pollId == pollId
+        && data.pollId in ['poll-1', 'poll-2']
+        && data.totalVotes is int
+        && data.totalVotes >= 1
+        && data.totalVotes <= 1000000
+        && ((pollId == 'poll-1' && isValidPoll1Counts(data.counts, data.totalVotes))
+          || (pollId == 'poll-2' && isValidPoll2Counts(data.counts, data.totalVotes)))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSkillOffer(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'teach',
+          'learn',
+          'consentMode',
+          'handle',
+          'isPublic',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'teach',
+          'learn',
+          'consentMode',
+          'handle',
+          'isPublic',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.teach is string
+        && data.teach.size() >= 2
+        && data.teach.size() <= 120
+        && data.learn is string
+        && data.learn.size() >= 2
+        && data.learn.size() <= 120
+        && data.consentMode is string
+        && data.consentMode in ['Direct Match', 'Moderator Intro']
+        && data.handle is string
+        && data.handle.size() >= 2
+        && data.handle.size() <= 80
+        && data.isPublic is bool
+        && data.isPublic == true
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ── Collection: /users/{userId} (Strictly Owner-Only) ──────────────────
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidUserWorkspace(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(userId)
+        && isValidUserWorkspace(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update Profile Identity
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'campusOrOrg', 'updatedAt'])
+          // Action: Update Bookmarks
+          || incoming().diff(existing()).affectedKeys().hasOnly(['bookmarkedOpportunities', 'updatedAt'])
+          // Action: Update Missions
+          || incoming().diff(existing()).affectedKeys().hasOnly(['completedMissions', 'updatedAt'])
+          // Action: Update Streak
+          || incoming().diff(existing()).affectedKeys().hasOnly(['streakWeeks', 'updatedAt'])
+          // Action: Update ROOTS Journey Plan
+          || incoming().diff(existing()).affectedKeys().hasOnly(['journeyHorizon', 'journeyGoal', 'journeyCompletedSteps', 'updatedAt'])
+        );
+
+      allow delete: if false;
+
+      // ── Subcollection: /users/{userId}/speakerAttempts/{attemptId} ───────
+      match /speakerAttempts/{attemptId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(attemptId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(attemptId)
+          && isValidSpeakerAttempt(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+        allow delete: if isVerifiedUser() && isOwner(userId) && isValidId(attemptId);
+      }
+
+      // ── Subcollection: /users/{userId}/applications/{applicationId} ──────
+      match /applications/{applicationId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(applicationId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isOwner(userId)
+          && isValidId(userId)
+          && isValidId(applicationId)
+          && isValidApplicationDraft(incoming(), userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+        allow delete: if isVerifiedUser() && isOwner(userId) && isValidId(applicationId);
+      }
+    }
+
+    // ── Collection: /pollVotes/{voteId} (Immutable Single Vote per User) ───
+    match /pollVotes/{voteId} {
+      allow get: if isSignedIn() && isValidId(voteId) && existing().voterId == request.auth.uid;
+      allow list: if isSignedIn() && existing().voterId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(voteId)
+        && isValidPollVote(incoming(), voteId)
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/pollStats/$(incoming().pollId));
+
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // ── Collection: /pollStats/{pollId} (Atomic +1 Youth Pulse Tallies) ────
+    match /pollStats/{pollId} {
+      allow get: if isValidId(pollId) && pollId in ['poll-1', 'poll-2'];
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(pollId)
+        && isValidPollStats(incoming(), pollId)
+        && incoming().totalVotes == 1
+        && incoming().updatedAt == request.time
+        && !exists(/databases/$(database)/documents/pollVotes/$(pollId + '__' + request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/pollVotes/$(pollId + '__' + request.auth.uid));
+
+      allow update: if isVerifiedUser()
+        && isValidId(pollId)
+        && isValidPollStats(incoming(), pollId)
+        && incoming().pollId == existing().pollId
+        && incoming().totalVotes == existing().totalVotes + 1
+        && isMonotonicPollIncrement(pollId, incoming().counts, existing().counts)
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['totalVotes', 'counts', 'updatedAt'])
+        && !exists(/databases/$(database)/documents/pollVotes/$(pollId + '__' + request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/pollVotes/$(pollId + '__' + request.auth.uid));
+
+      allow delete: if false;
+    }
+
+    // ── Collection: /skillOffers/{offerId} (Public Non-PII Exchange Board) ─
+    match /skillOffers/{offerId} {
+      allow get: if isValidId(offerId) && existing().isPublic == true;
+      allow list: if existing().isPublic == true;
+
+      allow create: if isVerifiedUser()
+        && isValidId(offerId)
+        && isValidSkillOffer(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(offerId)
+        && existing().ownerId == request.auth.uid
+        && isValidSkillOffer(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['teach', 'learn', 'consentMode', 'handle', 'updatedAt']);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(offerId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

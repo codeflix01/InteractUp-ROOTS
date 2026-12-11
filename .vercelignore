@@ -1,0 +1,7 @@
+node_modules
+.aistudio
+dist
+.env
+.env.*
+*.log
+firebase-applet-config.json

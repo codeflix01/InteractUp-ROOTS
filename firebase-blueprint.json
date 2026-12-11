@@ -1,0 +1,347 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Private member workspace profile, streak, bookmarks, missions, and ROOTS journey state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Student Member", "Campus Lead", "Professional Member"]
+        },
+        "campusOrOrg": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "streakWeeks": {
+          "type": "integer"
+        },
+        "completedMissions": {
+          "type": "array"
+        },
+        "bookmarkedOpportunities": {
+          "type": "array"
+        },
+        "journeyHorizon": {
+          "type": "string",
+          "enum": ["none", "7-day", "30-day", "90-day"]
+        },
+        "journeyGoal": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "journeyCompletedSteps": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "role",
+        "campusOrOrg",
+        "streakWeeks",
+        "completedMissions",
+        "bookmarkedOpportunities",
+        "journeyHorizon",
+        "journeyGoal",
+        "journeyCompletedSteps",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SpeakerAttemptRecord": {
+      "title": "SpeakerAttemptRecord",
+      "description": "Private 30-Second Speaker Booth diagnostic record with real WPM, filler, and pause metrics.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "durationSec": {
+          "type": "integer"
+        },
+        "paceScore": {
+          "type": "integer"
+        },
+        "clarityScore": {
+          "type": "integer"
+        },
+        "structureScore": {
+          "type": "integer"
+        },
+        "overallScore": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "wpm": {
+          "type": "integer"
+        },
+        "wordCount": {
+          "type": "integer"
+        },
+        "fillerCount": {
+          "type": "integer"
+        },
+        "pauseCount": {
+          "type": "integer"
+        },
+        "transcriptSource": {
+          "type": "string",
+          "enum": ["speech-recognition", "manual", "none"]
+        },
+        "transcriptText": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "isHeuristic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "dateLabel",
+        "prompt",
+        "durationSec",
+        "paceScore",
+        "clarityScore",
+        "structureScore",
+        "overallScore",
+        "notes",
+        "wpm",
+        "wordCount",
+        "fillerCount",
+        "pauseCount",
+        "transcriptSource",
+        "transcriptText",
+        "isHeuristic",
+        "createdAt"
+      ]
+    },
+    "ApplicationDraft": {
+      "title": "ApplicationDraft",
+      "description": "Private user application draft stored strictly under the owner's subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "track": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "submittedAtLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Saved in Cloud Workspace"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "track",
+        "fullName",
+        "email",
+        "organization",
+        "submittedAtLabel",
+        "status",
+        "createdAt"
+      ]
+    },
+    "PollVote": {
+      "title": "PollVote",
+      "description": "Single immutable vote per verified member per Youth Pulse poll (document ID = pollId__uid).",
+      "type": "object",
+      "properties": {
+        "pollId": {
+          "type": "string",
+          "enum": ["poll-1", "poll-2"]
+        },
+        "optionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "voterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["pollId", "optionId", "voterId", "createdAt"]
+    },
+    "PollStats": {
+      "title": "PollStats",
+      "description": "Aggregate Youth Pulse poll counters updated atomically alongside a new PollVote.",
+      "type": "object",
+      "properties": {
+        "pollId": {
+          "type": "string",
+          "enum": ["poll-1", "poll-2"]
+        },
+        "totalVotes": {
+          "type": "integer"
+        },
+        "counts": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["pollId", "totalVotes", "counts", "updatedAt"]
+    },
+    "SkillOffer": {
+      "title": "SkillOffer",
+      "description": "Publicly discoverable peer skill-exchange offer with zero PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teach": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "learn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "consentMode": {
+          "type": "string",
+          "enum": ["Direct Match", "Moderator Intro"]
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "teach",
+        "learn",
+        "consentMode",
+        "handle",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Owner-only member workspace profile, streak, bookmarks, completed missions, and ROOTS journey state."
+    },
+    "/users/{userId}/speakerAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/SpeakerAttemptRecord" },
+      "description": "Owner-only subcollection storing 30-Second Speaker Booth diagnostic attempts."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ApplicationDraft" },
+      "description": "Owner-only subcollection isolating PII application drafts."
+    },
+    "/pollVotes/{voteId}": {
+      "schema": { "$ref": "#/entities/PollVote" },
+      "description": "Immutable per-user Youth Pulse votes keyed by pollId__uid to prevent duplicate voting."
+    },
+    "/pollStats/{pollId}": {
+      "schema": { "$ref": "#/entities/PollStats" },
+      "description": "Aggregate Youth Pulse tallies updated atomically alongside pollVotes creation."
+    },
+    "/skillOffers/{offerId}": {
+      "schema": { "$ref": "#/entities/SkillOffer" },
+      "description": "Non-PII Skill-for-Skill community exchange offers."
+    }
+  }
+}

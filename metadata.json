@@ -1,0 +1,6 @@
+{
+  "name": "InteractUp ROOTS — Accelerating Potential",
+  "description": "A youth ecosystem for real-world impact. Explore InteractUp ROOTS — an interactive 3D architectural portal and connected universe for public speaking, leadership, entrepreneurship, live projects, and community impact.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

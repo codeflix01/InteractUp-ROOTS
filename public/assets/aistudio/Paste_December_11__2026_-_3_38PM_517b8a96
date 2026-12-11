@@ -1,0 +1,1102 @@
+# INTERACTUP ROOTS
+## International Creative Website Masterpiece — Full Website Implementation
+
+Act as an award-winning US-based creative technology agency, combining senior UI/UX designers, creative frontend engineers, Three.js specialists, WebGL artists, motion designers and full-stack product engineers.
+
+Build an extraordinary, immersive, production-quality redesign of InteractUp's existing website.
+
+Official website:
+https://interactup.in/
+
+Creative interaction reference:
+https://astra-gamers-and-developers.prithvirajmahajan8407.workers.dev/
+
+Design inspiration:
+https://www.awwwards.com/
+https://dribbble.com/tags/ui-template
+
+Two approved reference images are attached. These are the mandatory visual foundation of the entire website.
+
+The objective is to create a memorable, internationally competitive digital experience that InteractUp could realistically adopt as its official website and that can compete for the InteractUp Nexus National Hackathon's ₹50,000 exceptional-work bonus.
+
+Aim for 10/10 quality in creativity, visual design, technical execution, usability, functionality, accessibility and organizational value.
+
+Do not generate an ordinary NGO website.
+
+Do not generate a generic AI-designed template.
+
+Build an immersive digital world.
+
+---
+
+## 1. Preserve the original InteractUp website completely
+
+Thoroughly inspect https://interactup.in/ before implementation.
+
+Preserve all original public content, initiatives, features, organizational information, application processes, official links, eligibility requirements and relevant functionality.
+
+Do not remove original sections to simplify the redesign.
+
+Preserve the official InteractUp logo and tagline:
+
+**Accelerating Potential**
+
+Preserve the original philosophy, including Development & Happiness.
+
+Retain all original initiatives:
+
+- Core Student Community.
+- InteractUp Professionals.
+- Fluency & Weekend Sessions.
+- Mind Nutrients.
+- Live Projects.
+- InspireTalk.
+- Theatre Group.
+- LinkedIn Personal Branding.
+- Blueprint Syndicate.
+- Start-Up Group.
+- Connect Circle.
+- InteractUp Social.
+- InteractUp International.
+
+Preserve existing features, including:
+
+- Recommendation quiz.
+- 30-Second Speaker Booth.
+- Speaking scorecard.
+- Certificate streak system.
+- Streak simulator.
+- LinkedIn Portfolio Builder.
+- Startup Launchpad.
+- Co-Founder Matching.
+- National competitions.
+- Membership applications.
+- Centralized Application Portal.
+- Committee directory.
+- Member portal.
+- Appreciation leaderboard.
+- Career Vault.
+- Community gallery.
+- Announcements.
+- Institutional collaborations.
+- University immersion programs.
+- Corporate audits.
+- Market research.
+- Campus activation.
+- International opportunities.
+- Existing official registration links.
+
+Audit the original website for any additional functionality not listed here.
+
+Reorganize the information beautifully, but never delete meaningful original content.
+
+Do not invent organizational statistics, testimonials, partners, events or achievements.
+
+Do not impersonate InteractUp's authorized production service. Private member workflows must be implemented in a separate prototype environment.
+
+---
+
+## 2. Approved creative concept — INTERACTUP ROOTS
+
+The website is a cinematic world that visitors enter, discover and explore.
+
+Primary headline:
+
+**A youth ecosystem for real-world impact.**
+
+Supporting statement:
+
+**LEARN / BUILD / COLLABORATE / LEAD**
+
+Creative identity:
+
+**INTERACTUP ROOTS**
+
+ROOTS represents the foundation of human potential, confidence, knowledge, relationships and meaningful opportunities.
+
+The entire website should feel like one connected universe.
+
+When users scroll, they approach and enter the architectural portal.
+
+Once inside, they discover the InteractUp ROOTS ecosystem.
+
+When they select a destination, a cinematic transition transports them into the corresponding initiative or experience.
+
+Do not make every page look like a completely different website.
+
+Maintain visual continuity throughout the experience.
+
+---
+
+## 3. Strict visual reference requirements
+
+REFERENCE IMAGE 1:
+
+The cinematic homepage featuring:
+
+- Monumental architectural portal.
+- Young people walking toward an illuminated campus.
+- Floating photographic ribbons.
+- Atmospheric dark blue-charcoal surroundings.
+- Natural warm sunset lighting.
+- Realistic architectural materials.
+- Clean, modern sans-serif typography.
+- Minimal navigation.
+- Curved audience selector.
+- Dramatic depth and perspective.
+
+REFERENCE IMAGE 2:
+
+The InteractUp ROOTS ecosystem featuring:
+
+- Dimensional globe.
+- Floating interactive destinations.
+- Architectural surroundings.
+- Soft blue and charcoal shadows.
+- Warm ivory typography.
+- Subtle amber lighting.
+- Realistic materials.
+- Sophisticated interactive composition.
+
+These images establish the required visual quality.
+
+One important distinction: the generated images establish our desired visual quality, but actual interactive WebGL environments must be engineered to achieve that appearance.
+
+Therefore:
+
+- Implement genuine WebGL rendering.
+- Build actual interactive 3D objects.
+- Use real perspective and depth.
+- Implement functional camera movement.
+- Implement responsive HTML interface components.
+- Test the actual rendered application in a browser.
+- Visually compare implementation screenshots against both approved references.
+- Iterate wherever the implementation falls short.
+
+Do not simply claim that the designs have been reproduced.
+
+Do not use the complete reference screenshots as static website backgrounds with invisible clickable regions.
+
+Do not present a static image as an interactive 3D environment.
+
+The reference images are a visual contract, not a substitute for engineering.
+
+---
+
+## 4. Locked colour palette
+
+Use the approved cinematic palette consistently throughout the website:
+
+- Midnight Charcoal: #101820
+- Deep Slate Blue: #243B50
+- Atmospheric Blue: #526777
+- Warm Stone Beige: #E9DDC9
+- Soft Ivory: #F6F1E7
+- Muted Olive: #596344
+- Coffee Brown: #654735
+- Sunset Amber: #C47C45
+- Restrained Brick Red: #A34432
+
+The primary environment should combine deep atmospheric blue and charcoal with warm natural sunset lighting.
+
+Use beige, stone, ivory and brown for materials and contrasting content.
+
+Use olive sparingly.
+
+Do not make everything green.
+
+Do not make everything golden.
+
+Do not introduce purple neon, electric-blue gradients or unrelated colour themes.
+
+Avoid excessive glowing cards.
+
+Avoid overwhelming bloom.
+
+Use realistic lighting, natural shadows, atmospheric haze and subtle reflections.
+
+The result should feel cinematic, refined and sophisticated.
+
+---
+
+## 5. Professional international typography
+
+Typography must match the approved first reference image.
+
+Use modern, carefully art-directed sans-serif typography.
+
+Preferred fonts:
+
+- Manrope.
+- Inter.
+- Geist.
+- Space Grotesk, where appropriate.
+
+Choose a coherent combination of no more than two principal font families.
+
+Use a restrained editorial type treatment for the ROOTS identity only if necessary.
+
+Requirements:
+
+- Large, clean hero headlines.
+- Refined font weights.
+- Strong visual hierarchy.
+- Intentional spacing.
+- Precise alignment.
+- Responsive typography.
+- Cinematic text reveals.
+- Dimensional text treatments.
+- Subtle kinetic typography.
+
+Avoid:
+
+- Excessive italic fonts.
+- Decorative serif headings everywhere.
+- Torn-paper typography.
+- Handwritten arrows.
+- Scrapbook-style layouts.
+- Generic gradient text.
+- Unnecessarily bold headings.
+- AI-generated-looking typography.
+
+Design as if a senior American creative director personally reviewed every screen.
+
+---
+
+## 6. Build the cinematic opening experience
+
+Create a full-viewport immersive homepage based on reference image 1.
+
+Build a monumental architectural circular portal with realistic stone, concrete and bronze materials.
+
+Beyond the portal, reveal a beautiful contemporary campus representing future opportunities.
+
+Include:
+
+- Atmospheric clouds.
+- Natural golden-hour illumination.
+- Realistic architectural geometry.
+- Layered foreground elements.
+- Young people moving toward the portal.
+- Subtle organic elements.
+- Floating curved photographic ribbons.
+- Cinematic perspective.
+- Responsive pointer-driven parallax.
+- Realistic depth and environmental motion.
+
+Display:
+
+A youth ecosystem for real-world impact.
+
+LEARN / BUILD / COLLABORATE / LEAD
+
+Include verified community statistics from the original website.
+
+Include an elegant curved audience selector:
+
+- Students.
+- Colleges.
+- Professionals.
+- Companies.
+- Global.
+
+Make all audience destinations functional.
+
+Provide a clear Scroll to Enter interaction.
+
+Do not obstruct navigation with a long loading animation.
+
+The website should immediately communicate what InteractUp does.
+
+---
+
+## 7. Actual scroll-to-enter portal animation
+
+This is the signature interaction of the website.
+
+Implement a real cinematic scroll-controlled sequence.
+
+### Stage 1 — Arrival
+
+The visitor views the portal from a distance.
+
+Floating photo ribbons move gently through three-dimensional space.
+
+Ambient environmental elements move naturally.
+
+Typography enters using clean cinematic motion.
+
+### Stage 2 — Approach
+
+As the user scrolls:
+
+- Move the virtual camera toward the portal.
+- Reveal increasing environmental depth.
+- Apply foreground parallax.
+- Move photography relative to the camera.
+- Adjust scene lighting.
+- Gradually reveal the environment beyond the portal.
+
+### Stage 3 — Enter the World
+
+Move the camera through the architectural opening.
+
+Use environmental depth, lighting and perspective to create a seamless transition.
+
+Do not use a basic fade as a substitute for the portal experience.
+
+### Stage 4 — ROOTS Reveal
+
+Reveal the InteractUp ROOTS ecosystem, inspired by reference image 2.
+
+Display dimensional destinations, realistic architecture and an interactive globe.
+
+### Stage 5 — Explore
+
+Allow users to continue scrolling or select individual destinations.
+
+The scroll sequence must reverse smoothly when users scroll upward.
+
+Use GSAP ScrollTrigger, React Three Fiber or an equivalent stable animation architecture.
+
+Synchronize:
+
+- Camera position.
+- Camera target.
+- Object transformations.
+- Lighting.
+- Text animation.
+- Scene visibility.
+- Transition progress.
+
+Do not trap or hijack scrolling.
+
+Include immediate navigation and a Skip to Content option.
+
+---
+
+## 8. Build the ROOTS interactive ecosystem
+
+Create a central, realistic 3D globe or sculptural ecosystem hub.
+
+Surround it with meaningful interactive destinations:
+
+- Learn.
+- Lead.
+- Build.
+- Collaborate.
+- Create Impact.
+
+The destinations should use dimensional objects, floating photographic surfaces and refined typography.
+
+Connect each destination to real InteractUp initiatives.
+
+Learn:
+
+Fluency, public speaking, Mind Nutrients and skill development.
+
+Lead:
+
+InspireTalk, competitions, committee leadership and campus chapters.
+
+Build:
+
+Blueprint Syndicate, Start-Up Group and Live Projects.
+
+Collaborate:
+
+Professional networking, Connect Circle, college and corporate collaborations.
+
+Create Impact:
+
+InteractUp Social, volunteering and global initiatives.
+
+Each destination must have:
+
+- Real hover and focus behavior.
+- Subtle 3D rotation.
+- Contextual information.
+- Functional navigation.
+- Smooth selection transitions.
+- Keyboard accessibility.
+- Touch support.
+
+Do not surround every object with excessive glowing glass.
+
+Some objects should be physical sculptural assets, realistic photography or architectural entrances.
+
+The overall composition must look intentional and professionally designed.
+
+---
+
+## 9. Advanced creative interactions throughout the website
+
+Use a suitable combination of:
+
+- Three.js.
+- React Three Fiber.
+- React Three Drei.
+- GSAP.
+- ScrollTrigger.
+- Motion.
+- React Bits.
+- Aceternity UI components where appropriate.
+- CSS 3D transforms.
+- Canvas.
+- SVG animation.
+- WebGL shaders.
+- View transitions.
+
+Implement meaningful effects such as:
+
+- Floating photographs.
+- Curved photographic ribbons.
+- Realistic 3D objects.
+- Scroll-controlled camera movement.
+- Pointer-responsive depth.
+- Kinetic typography.
+- Floating dimensional text.
+- Interactive environmental objects.
+- Shared-element transitions.
+- Cinematic image masks.
+- Perspective-based reveals.
+- Smooth object rotation.
+- Subtle environmental particles.
+- Architectural portal transitions.
+- Magnetic interactions where appropriate.
+- Cinematic hover previews.
+
+Do not randomly animate every interface element.
+
+Create carefully choreographed motion with visual rhythm.
+
+Keep the experience exciting, but never confusing.
+
+---
+
+## 10. Creative page transitions
+
+Every major destination must feel connected to the same cinematic world.
+
+Examples:
+
+Homepage to Initiatives:
+
+Camera approaches an architectural entrance and transitions into an initiative exhibition.
+
+Homepage to Students:
+
+A floating photographic ribbon expands into the student experience.
+
+Initiatives to Speaking Booth:
+
+Camera approaches a realistic microphone and enters a speaking studio.
+
+Ecosystem to International:
+
+The globe rotates and transitions into international opportunities.
+
+Ecosystem to Colleges:
+
+Transition through a realistic campus entrance.
+
+Ecosystem to Companies:
+
+A dimensional professional workspace becomes the next environment.
+
+Community to Impact Stories:
+
+A selected floating photograph expands into a readable story.
+
+Use smooth and responsive transitions.
+
+Do not make the user wait several seconds every time a link is clicked.
+
+Direct URLs, browser refresh, back and forward navigation must work normally.
+
+---
+
+## 11. Complete page-by-page design
+
+Build every necessary page, not just the homepage.
+
+Maintain the same cinematic blue-charcoal, warm amber, stone and ivory design language throughout.
+
+### A. Initiatives — Exhibition of Potential
+
+Create an immersive architectural exhibition displaying all 13 original initiatives.
+
+Use meaningful dimensional objects:
+
+- Microphone for communication.
+- Floating books for Mind Nutrients.
+- Stage lights for InspireTalk.
+- Theatre props for Theatre Group.
+- Portfolio objects for LinkedIn branding.
+- Prototypes for entrepreneurship.
+- Globe for international opportunities.
+
+Include all original initiative information and actions.
+
+### B. Students — Your Next Chapter
+
+Create a contemporary campus-inspired visual world.
+
+Provide access to:
+
+- Opportunities.
+- Competitions.
+- Skill development.
+- Career readiness.
+- Live projects.
+- Public speaking.
+- Volunteering.
+- Personalized growth journeys.
+
+### C. Professionals
+
+Create a sophisticated professional networking environment.
+
+Preserve the original professional community, networking programs, referrals and relevant opportunities.
+
+### D. Opportunities — Opportunity Arena
+
+Build an interactive opportunity discovery experience.
+
+Include functional search, filters, bookmarks, eligibility details, deadlines and official application actions.
+
+### E. Communication — Find Your Voice
+
+Create a cinematic speaking studio with a realistic microphone, acoustic materials and restrained warm lighting.
+
+Preserve the original speaking booth.
+
+Support recording, countdown, waveform, transcription where available, feedback and progress.
+
+### F. Mind Nutrients
+
+Create a beautiful contemporary learning environment with floating books and interactive topics.
+
+Preserve the original access and application conditions.
+
+### G. Entrepreneurship — Builder's Studio
+
+Create a realistic innovation workspace.
+
+Preserve startup initiatives, co-founder matching, project development and pitching workflows.
+
+### H. InteractUp International
+
+Create a globe-centered cinematic environment with subtle atmospheric lighting and relevant international pathways.
+
+### I. Community
+
+Use authentic human photography, interactive networking experiences and approved community stories.
+
+### J. Colleges — Campus of Tomorrow
+
+Create a realistic architectural campus experience.
+
+Preserve college chapters, university immersion programs and institutional collaborations.
+
+### K. Companies — Collaboration Studio
+
+Create a polished, internationally credible corporate environment.
+
+Preserve all original corporate audit, research and campus engagement services.
+
+### L. Social Impact
+
+Create meaningful human-centered storytelling and evidence-based impact visualization.
+
+Do not turn the entire website into an environmental NGO.
+
+### M. About and ROOTS
+
+Preserve InteractUp's organizational mission, history, philosophy and original content.
+
+Retain ROOTS as a recognizable identity.
+
+### N. Committee and Leadership
+
+Create an elegant photographic directory.
+
+Preserve original committee records and information.
+
+### O. Membership and Applications
+
+Create a straightforward, professional membership and application experience.
+
+### P. Member Portal
+
+Create a highly usable member workspace consistent with the main website.
+
+Preserve existing member features where authorized and technically possible.
+
+### Q. Gallery, Events and Announcements
+
+Create cinematic photo galleries, functional filtering and event discovery.
+
+Do not create a separate custom 404 redesign. Focus on the actual website experiences.
+
+---
+
+## 12. Simple navigation
+
+Use a clean primary navigation:
+
+- Discover.
+- Initiatives.
+- Opportunities.
+- Community.
+- Collaborate.
+- About.
+
+Primary action:
+
+Apply / Join.
+
+Include:
+
+- Search.
+- Member login.
+- Mobile navigation.
+- Full-screen discovery menu.
+- Clear page indicators.
+- Conventional links.
+- Breadcrumbs where appropriate.
+
+Create an ASTRA-inspired discovery menu with dimensional photographic previews and subtle motion.
+
+Every important page should be accessible without completing a cinematic animation.
+
+Do not hide functionality inside confusing 3D navigation.
+
+---
+
+## 13. Meaningful innovations
+
+Enhance the original InteractUp ecosystem with these features after preserving its existing functionality.
+
+### ROOTS Journey
+
+Personalized 7-day, 30-day and 90-day growth pathways using actual InteractUp initiatives.
+
+### Opportunity Matchmaker
+
+Explainable recommendations based on interests, skills, eligibility and available time.
+
+### Impact in 15
+
+Micro-volunteering missions for students with 15, 30 or 60 minutes available.
+
+### Skill for Skill
+
+A peer-learning exchange with complementary skill matching, mutual consent and privacy controls.
+
+### Youth Pulse
+
+Community polls that help InteractUp understand student needs and future program preferences.
+
+### Proof of Potential
+
+A digital portfolio integrating projects, certificates, speaking progress, volunteering and verified achievements.
+
+### Campus Experience Builder
+
+Allow colleges to construct proposed student-development programs using actual InteractUp offerings.
+
+### Brand Impact Simulator
+
+Allow companies to configure potential collaborations and generate editable partnership proposals.
+
+Include:
+
+- Campus activation.
+- Market research.
+- Corporate audits.
+- Student challenges.
+- Social initiatives.
+- Campaign objectives.
+- Budget assumptions.
+- Timeline requirements.
+- Proposed deliverables.
+
+### Community Project Lab
+
+Create a structured workspace for administrator-approved collaborative projects.
+
+### InteractUp Navigator
+
+An intelligent website guide that helps visitors find relevant real initiatives and directs them to the appropriate page.
+
+### Opportunity Calendar
+
+Organize verified events and opportunities with filtering and calendar export.
+
+### Digital Impact Report
+
+Present authorized organizational impact information in an accessible, exportable format.
+
+These innovations must be useful and complementary.
+
+Do not sacrifice visual quality or original functionality to add numerous incomplete features.
+
+---
+
+## 14. Technical implementation specifically for v0 and Vercel
+
+Use a maintainable architecture suitable for Vercel deployment.
+
+Preferred stack:
+
+- Next.js App Router.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Three.js.
+- React Three Fiber.
+- React Three Drei.
+- GSAP.
+- Motion.
+- Lucide icons.
+- Next.js route handlers or server actions where appropriate.
+
+Use shadcn/ui selectively for functional components, but customize the design so it does not resemble a default shadcn template.
+
+Use client components only where necessary.
+
+Load browser-dependent WebGL components appropriately to prevent server-rendering and hydration errors.
+
+Use dynamic imports for heavy 3D components.
+
+Keep semantic content available outside WebGL canvases.
+
+Use CSS variables and reusable design tokens.
+
+Implement a shared Scene Manager, Transition Provider and Motion Settings Provider where appropriate.
+
+Create reusable components for:
+
+- Cinematic portal.
+- Floating photographic ribbons.
+- Interactive ecosystem globe.
+- Dimensional destination objects.
+- Audience selector.
+- Route transitions.
+- Responsive navigation.
+- Animated typography.
+- Initiative exploration.
+- Accessible 3D fallbacks.
+
+Do not merely create one oversized page.tsx file.
+
+Use a clean modular project structure.
+
+---
+
+## 15. Realistic assets and rendering
+
+Use appropriately licensed GLB/GLTF models, realistic textures and environment assets.
+
+Use procedural architectural geometry where it provides sufficient quality.
+
+Use:
+
+- Physically based rendering.
+- Realistic material roughness.
+- Normal maps.
+- Optimized textures.
+- Natural lighting.
+- Environment maps.
+- Efficient shadows.
+- Instanced geometry.
+- Adaptive rendering quality.
+
+Use authentic, appropriately licensed photography.
+
+Do not fabricate photos of real InteractUp members or events.
+
+Do not rely on broken external asset URLs.
+
+Package essential assets locally where permitted.
+
+Keep trees and foliage secondary.
+
+The website represents youth potential, not a forest.
+
+Do not create cheap low-poly environments and describe them as photorealistic.
+
+If a particular reference detail cannot be reproduced accurately, improve the implementation or clearly document the technical limitation.
+
+---
+
+## 16. Functional requirements
+
+All visible interactions must have a purpose.
+
+Implement:
+
+- Functional navigation.
+- Working filters.
+- Search.
+- Buttons.
+- Forms.
+- Bookmarks.
+- User preferences.
+- Responsive menus.
+- Modal interactions.
+- Opportunity exploration.
+- Application workflows.
+- Downloadable proposals where supported.
+
+Use a secure supported database and authentication system where needed.
+
+Do not expose secrets or API credentials.
+
+Use server-side authorization.
+
+Do not connect to InteractUp's private production systems without permission.
+
+Clearly identify demo records and unconfigured functionality.
+
+Do not claim that submissions were sent to the actual organization unless an authorized integration exists.
+
+Use deterministic fallbacks for optional AI features.
+
+Keep the core website functional without requiring paid AI services.
+
+---
+
+## 17. Mobile and performance requirements
+
+The website must be exceptional on normal laptops and mobile devices.
+
+Implement:
+
+- Responsive desktop, tablet and mobile compositions.
+- Adaptive WebGL quality.
+- Lazy-loaded environments.
+- Optimized GLB models.
+- WebP or AVIF images.
+- Compressed textures.
+- Route-based code splitting.
+- Efficient animation lifecycle management.
+- Proper WebGL resource cleanup.
+- Off-screen rendering suspension.
+- Reduced-motion support.
+- Lightweight fallback mode.
+
+Provide three experience modes where practical:
+
+- Cinematic.
+- Balanced.
+- Lightweight.
+
+No essential functionality may depend exclusively on WebGL.
+
+Target WCAG 2.2 AA accessibility.
+
+Aim for strong Core Web Vitals and Lighthouse scores above 90 where achievable.
+
+Measure actual results rather than claiming these targets have already been met.
+
+---
+
+## 18. Mandatory browser-based visual verification
+
+After generating the application, run the actual website.
+
+Capture real screenshots at:
+
+- 1920px desktop.
+- 1440px desktop.
+- 1280px laptop.
+- 768px tablet.
+- 390px mobile.
+
+Compare the rendered homepage with approved reference image 1.
+
+Compare the rendered ecosystem with approved reference image 2.
+
+Verify:
+
+- Visual composition.
+- Colour accuracy.
+- Font quality.
+- Portal realism.
+- Object depth.
+- Floating photographic ribbons.
+- Camera movement.
+- Lighting quality.
+- Smooth scrolling.
+- Animation continuity.
+- Navigation.
+- Mobile usability.
+- Content preservation.
+- Actual functionality.
+
+Perform real interaction testing.
+
+Test clicking destinations, scrolling through the portal, navigating between pages, browser back and forward, refreshing routes and disabling motion.
+
+If browser tools are available, use Playwright or equivalent testing capabilities.
+
+Do not claim browser verification unless it actually occurred.
+
+Do not assign arbitrary 10/10 scores to untested work.
+
+If visual quality is insufficient, improve the implementation rather than merely reporting completion.
+
+---
+
+## 19. Production and deployment requirements
+
+Prepare the application for deployment on Vercel.
+
+Ensure:
+
+- Compatible dependencies.
+- Clean installation.
+- Valid Next.js configuration.
+- Successful TypeScript checking.
+- Successful production build.
+- Correct environment variable handling.
+- No exposed secrets.
+- No hydration errors.
+- No major console errors.
+- No broken routes.
+- Functional mobile navigation.
+
+Provide a complete README.
+
+Include:
+
+- Installation instructions.
+- Local development commands.
+- Environment variable examples.
+- Database setup.
+- Deployment instructions.
+- Asset attribution.
+- Original feature preservation report.
+- Actual testing results.
+- Known limitations.
+
+Use free infrastructure and open-source technologies where practical.
+
+Do not enable paid resources or billing without explicit authorization.
+
+---
+
+## 20. Implementation order
+
+Prioritize quality and avoid wasting generation credits.
+
+Phase 1:
+
+Audit the original website and establish the complete design system.
+
+Phase 2:
+
+Implement the cinematic portal homepage matching reference image 1.
+
+Phase 3:
+
+Implement actual scroll-controlled movement through the portal.
+
+Phase 4:
+
+Implement the ROOTS ecosystem matching reference image 2.
+
+Phase 5:
+
+Implement the shared navigation and page transition architecture.
+
+Phase 6:
+
+Generate all major original website pages using the same visual world.
+
+Phase 7:
+
+Implement and preserve original functionality.
+
+Phase 8:
+
+Add the prioritized NGO-related innovations.
+
+Phase 9:
+
+Optimize mobile, accessibility and rendering performance.
+
+Phase 10:
+
+Execute browser-based visual comparisons and functional tests.
+
+Phase 11:
+
+Fix errors and prepare the complete project for Vercel deployment.
+
+Do not spend the entire generation budget planning.
+
+Start building actual components and pages immediately.
+
+Preserve completed work between iterations.
+
+---
+
+## 21. Absolute rejection criteria
+
+The result is unacceptable if it contains:
+
+- Generic AI-generated website design.
+- Repetitive dashboard layouts.
+- Random colour changes.
+- Excessive purple or neon effects.
+- Excessively glowing panels.
+- Decorative serif fonts throughout.
+- Overuse of trees and plants.
+- Cheap low-poly scenes.
+- Static screenshots pretending to be interactive 3D.
+- Missing original InteractUp content.
+- Invented partnerships or statistics.
+- Fake testimonials.
+- Broken buttons.
+- Nonfunctional navigation.
+- Placeholder-only features.
+- Unnecessary loading screens.
+- Poor mobile responsiveness.
+- Fabricated testing claims.
+
+---
+
+## FINAL CREATIVE DIRECTION
+
+Build a website that looks like it was commissioned from a world-class international creative technology studio.
+
+It should have the cinematic creativity of ASTRA, the visual sophistication of an award-winning Awwwards website, the refined typography of an elite digital agency and the usability of a mature international product.
+
+When someone opens the website, they should feel invited into a living world.
+
+When they scroll, they should physically feel the experience moving through the portal.
+
+When they explore ROOTS, they should discover real opportunities.
+
+When they navigate between pages, the transitions should feel seamless.
+
+When a student uses the website, it should be exciting and useful.
+
+When a college visits, it should communicate institutional value.
+
+When a company visits, it should communicate professionalism and meaningful collaboration potential.
+
+When InteractUp's founders see it, they should understand how this could strengthen their actual digital presence.
+
+Preserve the original InteractUp organization.
+
+Transform its digital experience.
+
+Create something memorable, functional, accessible, maintainable and extraordinary.
+
+Build INTERACTUP ROOTS.
+
+Begin the actual implementation now.

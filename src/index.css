@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+:root {
+  /* Environment A — Arrival Cinematic Opening ONLY */
+  --arrival-charcoal: #101820;
+  --arrival-slate: #243b50;
+  --arrival-atmosphere: #526777;
+  --arrival-amber: #c47c45;
+
+  /* Environment B — ROOTS & Entire Website After Entering Portal */
+  --roots-ivory: #f6f1e7;
+  --roots-beige: #e9ddc9;
+  --roots-sand: #d2c5ac;
+  --roots-olive: #596344;
+  --roots-deep-olive: #343d2b;
+  --roots-sage: #a4ad8e;
+  --roots-coffee: #654735;
+  --roots-brick: #a34432;
+  --roots-bronze: #b38a5e;
+  --roots-ink: #191916;
+  --roots-ink-muted: #524c44;
+  --roots-border: rgba(25, 25, 22, 0.12);
+  --roots-border-strong: rgba(52, 61, 43, 0.24);
+}
+
+@layer base {
+  html {
+    background-color: var(--roots-ivory);
+    color: var(--roots-ink);
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--roots-ivory);
+    color: var(--roots-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    letter-spacing: -0.022em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--roots-olive);
+    outline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ROOTS Architectural Surfaces (Warm Ivory / Beige / Sand / Olive) */
+.surface-ivory {
+  background-color: #f6f1e7;
+  color: #191916;
+}
+
+.surface-beige {
+  background-color: #e9ddc9;
+  color: #191916;
+}
+
+.surface-paper {
+  background-color: #fbf8f2;
+  border: 1px solid rgba(25, 25, 22, 0.11);
+  color: #191916;
+}
+
+.surface-travertine {
+  background-color: #efe6d5;
+  border: 1px solid rgba(101, 71, 53, 0.16);
+  color: #191916;
+}
+
+.surface-olive-deep {
+  background-color: #343d2b;
+  color: #f6f1e7;
+}
+
+.surface-coffee {
+  background-color: #654735;
+  color: #f6f1e7;
+}
+
+.hairline-roots {
+  border-color: rgba(25, 25, 22, 0.12);
+}
+
+/* Arrival Stage Scoped Styling (ONLY used on Stage 1-2 of HomePage) */
+.theme-arrival {
+  color: #f6f1e7;
+}
+
+.vignette-arrival {
+  background: radial-gradient(
+    ellipse at 56% 46%,
+    rgba(196, 124, 69, 0.04) 0%,
+    rgba(16, 24, 32, 0.34) 56%,
+    rgba(16, 24, 32, 0.84) 100%
+  );
+}
+
+/* Restrained Left-Column Readability Scrim on desktop; full soft ivory wash on mobile so overlaid copy stays legible */
+.vignette-roots-sunlit {
+  background: linear-gradient(
+    180deg,
+    rgba(246, 241, 231, 0.88) 0%,
+    rgba(246, 241, 231, 0.72) 52%,
+    rgba(246, 241, 231, 0.88) 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .vignette-roots-sunlit {
+    background: linear-gradient(
+      90deg,
+      rgba(246, 241, 231, 0.84) 0%,
+      rgba(246, 241, 231, 0.52) 26%,
+      rgba(246, 241, 231, 0.08) 42%,
+      rgba(246, 241, 231, 0.0) 52%
+    );
+  }
+}
+
+/* Native View Transitions API spatial crossfade + subtle scale polish */
+::view-transition-old(root) {
+  animation: roots-vt-out 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: roots-vt-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes roots-vt-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.45;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes roots-vt-in {
+  from {
+    opacity: 0.35;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Subtle paper architectural grid for editorial studios */
+.arch-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(89, 99, 68, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(89, 99, 68, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Custom warm architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e9ddc9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a4ad8e;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #596344;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
